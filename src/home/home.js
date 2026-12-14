@@ -6,6 +6,7 @@ import { LAYER_TYPES } from '../motion/registry.js';
 import { PRESETS } from '../motion/presets.js';
 import { ask, tell } from '../core/dialog.js';
 import '../core/bridge.js';
+import { CHATGPT_PROMPT, parseChatGPTMotion } from './chatgpt-motion.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -164,6 +165,37 @@ $('templates').addEventListener('click', (e) => {
 });
 $('new-project').addEventListener('click', () => openNew());
 $('search').addEventListener('input', renderProjects);
+
+// ---------- draft motion dari ChatGPT ----------
+const draftForm = $('chatgpt-form');
+const draftStatus = $('chatgpt-status');
+$('copy-chatgpt').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(CHATGPT_PROMPT);
+    draftStatus.textContent = tr('Prompt disalin. Tempel di ChatGPT dan isi brief-mu.');
+  } catch {
+    // Jalur manual untuk browser yang menolak akses clipboard, tanpa menimpa JSON.
+    await tell('Clipboard tidak dapat diakses. Panduan prompt ada di README.');
+  }
+});
+draftForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const submit = draftForm.querySelector('[type=submit]');
+  submit.disabled = true;
+  draftStatus.textContent = '';
+  try {
+    const id = `m${crypto.randomUUID().replaceAll('-', '')}`;
+    const doc = parseChatGPTMotion(draftForm.elements.draft.value, id);
+    const res = await fetch(`/api/docs/motion/${id}`, { method: 'POST', body: JSON.stringify(doc) });
+    if (!res.ok) throw new Error('Gagal menyimpan draft. Pastikan server studio masih menyala.');
+    location.href = openUrl({ kind: 'motion', id });
+  } catch (err) {
+    draftStatus.textContent = tr(err instanceof TypeError && err.message !== 'Failed to fetch'
+      ? 'Format draft tidak didukung. Pakai prompt dari Labs Studio.'
+      : 'Gagal menyimpan draft. Pastikan server studio masih menyala.');
+    submit.disabled = false;
+  }
+});
 
 // ---------- vibe coding ----------
 const PROMPTS = [

@@ -1,0 +1,6 @@
+# Codex loads this in a trusted checkout. Run the studio on the same machine.
+[mcp_servers.labs-studio]
+command = "node"
+args = ["plugins/labs-studio/mcp/labs-studio-mcp.mjs"]
+startup_timeout_sec = 15
+tool_timeout_sec = 600

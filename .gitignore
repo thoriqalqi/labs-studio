@@ -25,3 +25,25 @@ settings.local.json
 Thumbs.db
 *.log
 /dist/
+
+# jangan commit hasil render atau aset pribadi ke luar folder data lokal
+/renders/
+/exports/
+/captures/
+/screenshots/
+/assets-local/
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[aA][vV][iI]
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[aA][vV][iI][fF]
+*.[hH][eE][iI][cC]
+*.[zZ][iI][pP]

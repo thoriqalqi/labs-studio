@@ -52,10 +52,21 @@
 
     <section id="kembangkan" class="block" aria-labelledby="vibe-h">
       <header class="block-head">
-        <h2 id="vibe-h" class="label">Kembangkan dengan Claude</h2>
+        <h2 id="vibe-h" class="label">Buat motion dengan AI</h2>
       </header>
       <div class="vibe glass">
-        <p>Buka Claude Code di folder proyek, lalu minta fitur baru dengan bahasa biasa. Jenis layer, template, rakitan, dan preset animasi baru otomatis muncul di sini. Aturannya ada di <code>CLAUDE.md</code>.</p>
+        <p>Buka Codex atau Claude Code di folder proyek untuk mengedit langsung lewat MCP. Panduan repo: <code>AGENTS.md</code> dan <code>CLAUDE.md</code>.</p>
+        <section class="chatgpt-draft" aria-labelledby="chatgpt-h">
+          <h3 id="chatgpt-h">ChatGPT</h3>
+          <p>Salin prompt, isi brief di ChatGPT, lalu tempel JSON jawabannya di sini. Draft teks dan bentuk dibuka sebagai proyek baru.</p>
+          <form id="chatgpt-form">
+            <div class="acts"><button type="button" id="copy-chatgpt">Salin prompt ChatGPT</button></div>
+            <label class="f"><span>JSON dari ChatGPT</span><textarea name="draft" rows="4" maxlength="48000" spellcheck="false" required></textarea></label>
+            <div class="acts"><button type="submit" class="primary">Impor draft motion</button></div>
+            <p id="chatgpt-status" role="status"></p>
+          </form>
+        </section>
+        <p>Contoh untuk Codex dan Claude Code:</p>
         <ol id="prompts" class="prompts"></ol>
         <div class="plugins">
           <div><h3 class="label">Jenis layer</h3><div id="layer-list" class="chips"></div></div>

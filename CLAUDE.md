@@ -6,7 +6,7 @@ Studio animasi lokal (semacam After Effects ringan) milik satu orang. Pemiliknya
 
 - `npm run dev` → http://localhost:5173 (port tetap; `strictPort`). Atau klik dua kali `Labs Studio.bat` (Windows) / `sh labs-studio.sh` (Mac/Linux).
 - Proyek ini open source (MIT). README utama berbahasa Inggris (`README.md`), versi Indonesia di `README.id.md`: kalau fitur berubah, perbarui keduanya. Data pengguna (`motion/`, `episodes/`, `media/`, `posters/`, `output/`) dan `settings.local.json` tidak boleh masuk git.
-- Tidak ada test otomatis. Untuk memeriksa perubahan: buka halaman terkait di browser, cek console, dan lihat hasil gambarnya.
+- Jalankan `npm test` dan `npm run build`. Untuk perubahan UI, buka halaman terkait di browser, cek console, dan lihat hasil gambarnya.
 - `ffmpeg` dipakai server untuk ekspor (sudah ada di PATH).
 - Vite + Three.js 0.160, JavaScript biasa (ES module, tanpa TypeScript, tanpa framework UI). Jangan menambah dependensi kecuali benar-benar perlu.
 

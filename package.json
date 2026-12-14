@@ -2,10 +2,20 @@
   "name": "labs-studio",
   "private": true,
   "version": "0.1.0",
-  "description": "A local, lightweight After Effects-style motion studio you extend by chatting with Claude Code.",
+  "description": "A local motion studio with ChatGPT, Codex and Claude Code workflows.",
   "license": "MIT",
   "type": "module",
-  "keywords": ["motion-graphics", "video-editor", "animation", "keyframes", "three.js", "vite", "claude-code"],
+  "keywords": [
+    "motion-graphics",
+    "video-editor",
+    "animation",
+    "keyframes",
+    "three.js",
+    "vite",
+    "claude-code",
+    "chatgpt",
+    "codex"
+  ],
   "engines": {
     "node": ">=18"
   },
@@ -13,7 +23,8 @@
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "mcp": "node plugins/labs-studio/mcp/labs-studio-mcp.mjs"
+    "mcp": "node plugins/labs-studio/mcp/labs-studio-mcp.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "three": "0.160.0"

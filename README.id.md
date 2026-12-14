@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Studio animasi lokal, semacam After Effects versi ringan, yang berjalan di komputer sendiri dan mengekspor langsung ke MP4. Dibuat untuk dikembangkan terus dengan vibe coding lewat Claude Code (lihat `CLAUDE.md`).
+Studio animasi lokal, semacam After Effects versi ringan, yang berjalan di komputer sendiri dan mengekspor langsung ke MP4. Bisa dipakai bareng ChatGPT, Codex, atau Claude Code.
 
 UI tersedia dalam **bahasa Indonesia dan Inggris**. Bahasanya otomatis mengikuti bahasa browser, dan bisa diganti lewat tombol **EN / ID** di bilah atas. Editor episode chibi hanya berbahasa Indonesia.
 
@@ -24,7 +24,7 @@ Semua proyek, unggahan, dan hasil ekspor disimpan di folder ini (`motion/`, `epi
 
 - **Mulai dari template:** Komposisi kosong, Teks kinetik, Karakter 3D + teks, atau Episode karakter chibi (naskah → video).
 - **Proyek:** semua proyek dengan poster, durasi, dan waktu edit terakhir. Bisa dicari, diganti nama, diduplikat, dan dihapus.
-- **Kembangkan dengan Claude:** contoh permintaan siap salin, plus daftar jenis layer dan preset animasi yang terpasang.
+- **Buat motion dengan AI:** contoh permintaan siap salin, plus daftar jenis layer dan preset animasi yang terpasang.
 
 ## Editor motion
 
@@ -80,6 +80,14 @@ Semua proyek, unggahan, dan hasil ekspor disimpan di folder ini (`motion/`, `epi
 - Teks, bentuk, gambar, video, audio, dan latar jadi layer AE asli yang bisa diedit, lengkap dengan keyframe dan easing (termasuk kurva kustom). Animasi masuk/keluar diubah jadi keyframe.
 - Layer khusus studio (liquid, 3D, halftone, teks dengan [pil]/{logo}/animasi per kata, layer yang di-crop, dll.) dirender per layer jadi video ProRes 4444 transparan: tampilannya sama, isinya tidak bisa diedit.
 - Efek suara digabung jadi satu file WAV. Font perlu terpasang di komputer yang membuka AE (warna *kata aksen* otomatis butuh AE 24.3+).
+
+## Pakai ChatGPT atau Codex
+
+**ChatGPT (web atau HP):** di beranda pilih **Kembangkan → ChatGPT → Salin prompt ChatGPT**. Tempel ke ChatGPT, isi brief, lalu salin jawaban JSON ke **JSON dari ChatGPT → Impor draft motion**. Hasilnya proyek lokal baru, bukan menimpa proyek lain. Draft mendukung layer teks dan bentuk serta keyframe transform; tidak menerima skrip, URL aset, atau file video. Cek dan lanjutkan di editor sebelum ekspor. Kalau akses clipboard ditolak, salin prompt dari [kode sumber](src/home/chatgpt-motion.js). Alur ini tidak butuh API key OpenAI, plugin, atau tunnel.
+
+**Codex (kontrol lokal langsung):** buka repo ini sebagai proyek lokal tepercaya, jalankan `npm run dev`, dan biarkan tab http://localhost:5173 terbuka di komputer yang sama. [Konfigurasi MCP proyek](.codex/config.toml) mendaftarkan alat yang sama. Contoh: “Pakai Labs Studio untuk bikin judul vertikal 10 detik, cek tiga frame, lalu ekspor MP4.” Lihat [panduan MCP Codex](https://developers.openai.com/codex/mcp). Jika klien hanya membaca konfigurasi pengguna, jalankan `codex mcp add labs-studio -- node "/path/absolut/ke/labs-studio/plugins/labs-studio/mcp/labs-studio-mcp.mjs"` lalu buka ulang Codex. Tidak perlu daftar dua kali.
+
+ChatGPT biasa tidak terhubung langsung ke server stdio lokal ini; gunakan alur salin dan impor. Jangan membuka server lokal ke internet.
 
 ## Dikendalikan Claude (MCP)
 
@@ -141,4 +149,8 @@ Editor khusus video ceramah gaya Mode Ustadz. Naskah dipecah jadi adegan dengan 
 
 ## Mengembangkan
 
-Buka Claude Code di folder ini, lalu minta dengan bahasa biasa, misalnya "buat jenis layer Progress bar yang bisa dianimasikan". Arsitektur dan titik perluasannya sudah dijelaskan di `CLAUDE.md`, jadi Claude tahu harus menaruh file di mana.
+Buka Codex atau Claude Code di folder ini, lalu minta dengan bahasa biasa, misalnya "buat jenis layer Progress bar yang bisa dianimasikan". Arsitektur dan titik perluasannya sudah dijelaskan di `CLAUDE.md`, jadi Claude tahu harus menaruh file di mana.
+
+## Jaga repo tetap ringan
+
+Commit kode, template, dan dokumentasi saja. Simpan foto dan footage di `media/` atau `assets-local/`, dan hasil ekspor di `output/`. Folder kerja dan ekstensi media/arsip umum sudah diabaikan Git; file lokal tidak terhapus. Jalankan `npm test` dan `npm run build` sebelum mengusulkan perubahan.

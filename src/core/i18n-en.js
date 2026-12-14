@@ -15,9 +15,19 @@ const WORDS = {
   'keyframe, 3D, dan suara': 'keyframes, 3D and sound',
   'langsung jadi MP4': 'straight to MP4',
   'Mulai dari template': 'Start from a template',
-  'Kembangkan dengan Claude': 'Extend it with Claude',
-  'Buka Claude Code di folder proyek, lalu minta fitur baru dengan bahasa biasa. Jenis layer, template, rakitan, dan preset animasi baru otomatis muncul di sini. Aturannya ada di':
-    'Open Claude Code in the project folder and ask for new features in plain language. New layer types, templates, snippets and animation presets show up here automatically. The rules live in',
+  'Buat motion dengan AI': 'Make motion with AI',
+  'Buka Codex atau Claude Code di folder proyek untuk mengedit langsung lewat MCP. Panduan repo:':
+    'Open Codex or Claude Code in your project folder to edit directly via MCP. Repo guides:',
+  'Contoh untuk Codex dan Claude Code:': 'Examples for Codex and Claude Code:',
+  'Salin prompt, isi brief di ChatGPT, lalu tempel JSON jawabannya di sini. Draft teks dan bentuk dibuka sebagai proyek baru.':
+    'Copy the prompt, enter your brief in ChatGPT, then paste its JSON reply here. Text and shape drafts open as new projects.',
+  'Salin prompt ChatGPT': 'Copy ChatGPT prompt',
+  'JSON dari ChatGPT': 'JSON from ChatGPT',
+  'Impor draft motion': 'Import motion draft',
+  'Prompt disalin. Tempel di ChatGPT dan isi brief-mu.': 'Prompt copied. Paste it in ChatGPT and fill in your brief.',
+  'Clipboard tidak dapat diakses. Panduan prompt ada di README.': 'Clipboard access failed. Find the prompt guide in the README.',
+  'Format draft tidak didukung. Pakai prompt dari Labs Studio.': 'Unsupported draft format. Use the prompt from Labs Studio.',
+  'Gagal menyimpan draft. Pastikan server studio masih menyala.': 'Could not save the draft. Check that the studio server is running.',
   'Jenis layer': 'Layer types',
   'Preset animasi': 'Animation presets',
   'Nama proyek': 'Project name',

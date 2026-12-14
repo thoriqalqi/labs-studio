@@ -155,3 +155,10 @@ dialog select { height: 36px; }
   .block { padding: 0 16px; }
   .tpl-pick { grid-template-columns: 1fr; }
 }
+
+.chatgpt-draft { border: 1px solid var(--line); padding: 16px; border-radius: 10px; }
+.chatgpt-draft h3 { margin: 0 0 8px; font-size: 16px; }
+.chatgpt-draft form { display: grid; gap: 12px; margin-top: 14px; }
+.chatgpt-draft .acts { justify-content: flex-start; margin: 0; }
+.chatgpt-draft textarea { width: 100%; resize: vertical; font-family: var(--mono); }
+.chatgpt-draft #chatgpt-status:empty { display: none; }

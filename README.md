@@ -2,7 +2,7 @@
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-A local, lightweight **After Effects-style motion studio** that runs on your own machine and exports straight to MP4, built to be **extended by chatting with Claude Code**.
+A local, lightweight **After Effects-style motion studio** that runs on your own machine and exports straight to MP4, with workflows for **ChatGPT, Codex, and Claude Code**.
 
 Layers, keyframes, easing, text animation, 3D scenes, voice over, sound effects, and a timeline, all in the browser, with no cloud render queue. New layer types, templates, and animation presets are single files that register themselves, so "add a progress bar layer I can animate" is a normal request, not a refactor.
 
@@ -34,15 +34,23 @@ npm run dev
 
 Then open http://localhost:5173. Shortcuts: double-click `Labs Studio.bat` (Windows) or run `sh labs-studio.sh` (macOS/Linux).
 
-## Extending it with Claude Code
+## Use ChatGPT or Codex
 
-Open Claude Code in this folder and ask in plain language, for example:
+**ChatGPT (web or mobile):** in the studio home page, go to **Extend → ChatGPT → Copy ChatGPT prompt**. Paste it into ChatGPT, replace the brief placeholder, and copy the JSON reply back into **JSON from ChatGPT → Import motion draft**. Each import creates a new local project. The importer accepts bounded text/shape layers and transform keyframes, not scripts, remote URLs, uploads or video. Review and refine the result in the editor, then export. If clipboard access is blocked, copy the prompt from [the source](src/home/chatgpt-motion.js). No OpenAI API key, plugin, or tunnel is needed for this draft workflow.
+
+**Codex (direct local control):** open this repository as a trusted local Codex project and start Labs Studio with `npm run dev`. Keep a browser tab on the same machine open at http://localhost:5173. The bundled [project MCP config](.codex/config.toml) registers the existing local tools. In Codex, ask “Use Labs Studio to make a 10-second vertical title, preview three frames, then export MP4.” See [OpenAI's Codex MCP guide](https://developers.openai.com/codex/mcp). If your client only loads user-level config, run `codex mcp add labs-studio -- node "/absolute/path/to/labs-studio/plugins/labs-studio/mcp/labs-studio-mcp.mjs"` and reopen Codex. Don't register it twice.
+
+Regular ChatGPT doesn't connect directly to this local stdio server. It uses the copy-and-import path above. Do not expose the local studio server to the internet.
+
+## Extending it with Codex or Claude Code
+
+Open Codex or Claude Code in this folder and ask in plain language, for example:
 
 - "Make a *Progress bar* layer whose percentage I can keyframe."
 - "Add a template for a 15-second vertical product teaser."
 - "Add an entry animation that slides in with a slight bounce."
 
-[`CLAUDE.md`](CLAUDE.md) documents the architecture and extension points, so Claude knows where things go:
+[`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md) document where things go:
 
 | Extension | Where | Registers automatically |
 |---|---|---|
@@ -103,6 +111,10 @@ Rendering, exporting and templates run in the browser, so keep a Labs Studio tab
 | `plugins/labs-studio/`, `.claude-plugin/` | Claude Code plugin (MCP server + skills) and its marketplace |
 | `src/core/bridge.js` | In-browser bridge the MCP server uses for rendering/export |
 | `motion/`, `episodes/`, `media/`, `posters/`, `output/` | Your data (created on first use, git-ignored) |
+
+## Keep the repository lean
+
+Only commit source, templates, and documentation. Keep photos and footage in ignored `media/` (or `assets-local/`), exports in ignored `output/`, and credentials in local settings. Common media/archive extensions and output folders are ignored as a guardrail. These rules do not delete local files. Run `npm test` and `npm run build` before proposing a change.
 
 ## Contributing
 
